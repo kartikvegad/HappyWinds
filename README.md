@@ -17,6 +17,10 @@ Copy `.env.example` → `.env.local` and set:
 
 - `GMAIL_USER` — studio Gmail
 - `GMAIL_APP_PASSWORD` — Google App Password (for contact + careers forms)
+- `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` — reCAPTCHA v2 site key
+- `RECAPTCHA_SECRET_KEY` — reCAPTCHA v2 secret key
+
+Create reCAPTCHA keys at [google.com/recaptcha/admin](https://www.google.com/recaptcha/admin) (v2 checkbox). Add `localhost` and the live domain. Local `next dev` falls back to Google’s public test keys if these are unset.
 
 ## Pages
 

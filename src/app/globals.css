@@ -260,3 +260,17 @@
   transform-origin: left;
   animation: draw-line 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+.recaptcha-widget {
+  min-height: 78px;
+  transform-origin: left top;
+}
+
+@media (max-width: 420px) {
+  .recaptcha-widget {
+    transform: scale(0.86);
+    width: 262px;
+    height: 67px;
+    min-height: 67px;
+  }
+}

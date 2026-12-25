@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
+import { Recaptcha, type RecaptchaHandle } from "@/components/Recaptcha";
 
 const ROLE_OPTIONS = [
   "Graphic Design",
@@ -26,8 +27,10 @@ const fieldClass =
 
 export function CareerForm() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const recaptchaRef = useRef<RecaptchaHandle>(null);
   const [roles, setRoles] = useState<string[]>([]);
   const [resumeName, setResumeName] = useState("");
+  const [recaptchaToken, setRecaptchaToken] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -68,12 +71,20 @@ export function CareerForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setStatus("loading");
     setErrorMessage("");
+
+    if (!recaptchaToken) {
+      setStatus("error");
+      setErrorMessage("Please complete the reCAPTCHA.");
+      return;
+    }
+
+    setStatus("loading");
 
     const form = event.currentTarget;
     const formData = new FormData(form);
     formData.set("roles", JSON.stringify(roles));
+    formData.set("recaptchaToken", recaptchaToken);
 
     try {
       const response = await fetch("/api/careers", {
@@ -87,6 +98,7 @@ export function CareerForm() {
         setErrorMessage(
           data.error || "Something went wrong. Please try again.",
         );
+        recaptchaRef.current?.reset();
         return;
       }
 
@@ -94,10 +106,12 @@ export function CareerForm() {
       form.reset();
       setRoles([]);
       setResumeName("");
+      setRecaptchaToken("");
       if (fileInputRef.current) fileInputRef.current.value = "";
     } catch {
       setStatus("error");
       setErrorMessage("Something went wrong. Please try again.");
+      recaptchaRef.current?.reset();
     }
   }
 
@@ -236,6 +250,10 @@ export function CareerForm() {
           className="w-full resize-none rounded-2xl border border-ink/10 bg-white/55 px-4 py-2.5 text-base text-ink outline-none transition-colors placeholder:text-ink/40 focus:border-ink/30 focus:bg-white/75"
           placeholder="Tell us about yourself, experience, and why Happywinds"
         />
+      </div>
+
+      <div className="mt-3.5">
+        <Recaptcha ref={recaptchaRef} onToken={setRecaptchaToken} />
       </div>
 
       {status === "error" && (

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { getClientIp, verifyRecaptcha } from "@/lib/recaptcha";
 
 export const runtime = "nodejs";
 
@@ -11,6 +12,7 @@ type ContactPayload = {
   budget?: string;
   message?: string;
   services?: string[];
+  recaptchaToken?: string;
 };
 
 const STUDIO_EMAIL =
@@ -41,6 +43,7 @@ export async function POST(request: Request) {
   const services = Array.isArray(payload.services)
     ? payload.services.map((s) => String(s).trim()).filter(Boolean)
     : [];
+  const recaptchaToken = payload.recaptchaToken?.trim() ?? "";
 
   if (!name || !email || !phone) {
     return NextResponse.json(
@@ -53,6 +56,17 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, error: "Please enter a valid email address." },
       { status: 400 }
+    );
+  }
+
+  const recaptcha = await verifyRecaptcha(
+    recaptchaToken,
+    getClientIp(request),
+  );
+  if (!recaptcha.ok) {
+    return NextResponse.json(
+      { ok: false, error: recaptcha.error },
+      { status: recaptcha.status },
     );
   }
 

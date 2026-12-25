@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { Recaptcha, type RecaptchaHandle } from "@/components/Recaptcha";
 
 const BUDGET_MIN = 7500;
 const BUDGET_MAX = 100000;
@@ -42,8 +43,10 @@ function formatBudget(value: number) {
 }
 
 export function ContactForm() {
+  const recaptchaRef = useRef<RecaptchaHandle>(null);
   const [budget, setBudget] = useState(25000);
   const [services, setServices] = useState<string[]>([]);
+  const [recaptchaToken, setRecaptchaToken] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -57,8 +60,15 @@ export function ContactForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setStatus("loading");
     setErrorMessage("");
+
+    if (!recaptchaToken) {
+      setStatus("error");
+      setErrorMessage("Please complete the reCAPTCHA.");
+      return;
+    }
+
+    setStatus("loading");
 
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -71,6 +81,7 @@ export function ContactForm() {
       message: String(formData.get("message") ?? ""),
       budget: formatBudget(budget),
       services,
+      recaptchaToken,
     };
 
     try {
@@ -87,6 +98,7 @@ export function ContactForm() {
         setErrorMessage(
           data.error || "Something went wrong. Please try again.",
         );
+        recaptchaRef.current?.reset();
         return;
       }
 
@@ -94,9 +106,11 @@ export function ContactForm() {
       form.reset();
       setBudget(25000);
       setServices([]);
+      setRecaptchaToken("");
     } catch {
       setStatus("error");
       setErrorMessage("Something went wrong. Please try again.");
+      recaptchaRef.current?.reset();
     }
   }
 
@@ -237,6 +251,10 @@ export function ContactForm() {
           className="w-full resize-none rounded-2xl border border-ink/10 bg-white/55 px-4 py-2.5 text-base text-ink outline-none transition-colors placeholder:text-ink/40 focus:border-ink/30 focus:bg-white/75"
           placeholder="Tell us about your company or project"
         />
+      </div>
+
+      <div className="mt-3.5">
+        <Recaptcha ref={recaptchaRef} onToken={setRecaptchaToken} />
       </div>
 
       {status === "error" && (

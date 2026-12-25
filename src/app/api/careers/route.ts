@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { getClientIp, verifyRecaptcha } from "@/lib/recaptcha";
 
 export const runtime = "nodejs";
 
@@ -50,6 +51,7 @@ export async function POST(request: Request) {
   }
 
   const resume = formData.get("resume");
+  const recaptchaToken = String(formData.get("recaptchaToken") ?? "").trim();
 
   if (!name || !email || !phone) {
     return NextResponse.json(
@@ -83,6 +85,17 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, error: "Resume must be 5 MB or smaller." },
       { status: 400 },
+    );
+  }
+
+  const recaptcha = await verifyRecaptcha(
+    recaptchaToken,
+    getClientIp(request),
+  );
+  if (!recaptcha.ok) {
+    return NextResponse.json(
+      { ok: false, error: recaptcha.error },
+      { status: recaptcha.status },
     );
   }
 
