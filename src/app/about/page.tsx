@@ -6,7 +6,7 @@ import { FadeIn } from "@/components/FadeIn";
 export const metadata: Metadata = {
   title: "Studio",
   description:
-    "Happywinds Logos — Ahmedabad studio crafting logic-based logo design since 2009. Founded by Jyot Sana, led in design by Anilkumar.",
+    "Happywinds Logos — Ahmedabad studio crafting logic-based logo design since 2009. Founded by Jyot Sana, co-founded by Anil Kumar, led in design by Novato Zoveri.",
 };
 
 const leaders = [
@@ -16,9 +16,14 @@ const leaders = [
     bio: "Founded Happywinds in 2009 with a clear belief: a logo should make sense before it looks beautiful. Jyot built the studio around logic-based design — turning business meaning into marks that last.",
   },
   {
-    name: "Anilkumar",
+    name: "Anil Kumar",
+    role: "Co Founder",
+    bio: "Co-founder of Happywinds. Anil Kumar helps steer the studio with the same standard the work is held to: marks that make sense, last, and stay true to the business.",
+  },
+  {
+    name: "Novato Zoveri",
     role: "Lead Designer",
-    bio: "Leads the creative craft of the studio — from first sketch to final system. Anilkumar shapes the visual reasoning behind every identity, keeping each mark sharp, simple, and inevitable.",
+    bio: "Leads the creative craft of the studio — from first sketch to final system. Novato Zoveri shapes the visual reasoning behind every identity, keeping each mark sharp, simple, and inevitable.",
   },
 ];
 
@@ -103,7 +108,7 @@ export default function AboutPage() {
             </p>
             <p>
               Under lead designer{" "}
-              <span className="text-ink">Anilkumar</span>, that philosophy
+              <span className="text-ink">Novato Zoveri</span>, that philosophy
               became a craft practice: research, sketching, geometry, type, and
               application — refined until the logo feels inevitable.
             </p>

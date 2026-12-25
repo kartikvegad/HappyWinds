@@ -31,7 +31,10 @@ export default function CareersPage() {
               <span className="text-ink">Founded</span> 2009 by Jyot Sana
             </p>
             <p>
-              <span className="text-ink">Led in design</span> by Anilkumar
+              <span className="text-ink">Co-founded</span> by Anil Kumar
+            </p>
+            <p>
+              <span className="text-ink">Led in design</span> by Novato Zoveri
             </p>
           </div>
 
