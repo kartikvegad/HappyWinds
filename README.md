@@ -31,7 +31,8 @@ Create reCAPTCHA keys at [google.com/recaptcha/admin](https://www.google.com/rec
 - `/packages` — Startup / Silver / Gold / Custom
 - `/about` — Studio story + team
 - `/careers` — Applications (with resume upload)
-- `/contact` — Enquiry
+- `/contact` — Enquiry (Google Form CTA)
+- `/contact-form` — Shelved in-site enquiry form (kept in code, not linked)
 - `/services` — Services
 
 ## Folder layout
